@@ -12,6 +12,8 @@ def build_pip_install_cmds(args):
 
 def ensure_package():
     cmds = build_pip_install_cmds(['-r', 'requirements.txt'])
-    subprocess.run(cmds, cwd=custom_nodes_path)
+    return subprocess.run(cmds, cwd=custom_nodes_path).returncode
 
-ensure_package()
+
+if __name__ == "__main__":
+    sys.exit(ensure_package())
